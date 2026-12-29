@@ -777,7 +777,7 @@ def export_website_item(self, method):
 		"status": "published" if self.published else "draft",
 		"brand_name": self.brand,
 		"origin_country": country_code,
-		"metadata": {"UOM": self.stock_uom},
+		"metadata": {"UOM": self.stock_uom, "competitor_tags": self.competitor_tags or ""},
 		"specifications": specifications,
 	}
 
@@ -902,7 +902,7 @@ def update_website_item(self, method):
 		"status": "published" if self.published else "draft",
 		"brand_name": self.brand,
 		"origin_country": country_code,
-		"metadata": {"UOM": self.stock_uom},
+		"metadata": {"UOM": self.stock_uom, "competitor_tags": self.competitor_tags or ""},
 		"specifications": specifications,
 	}
 	send_update_request(
